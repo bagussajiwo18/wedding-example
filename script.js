@@ -13,9 +13,9 @@ const weddingConfig = {
     // Mempelai Pria (The Groom)
     groom: {
         name: "Mai",
-        fullName: "Mai",
-        father: "Bapak H. Sukardi",
-        mother: "Ibu Hj. Aminah",
+        fullName: "Ahmad Ripai",
+        father: "Bapak Suganda (Alm)",
+        mother: "Ibu Asmanah",
         instagram: "@mai",
         photo: "assets/images/photo/mai.jpeg"
     },
@@ -23,36 +23,36 @@ const weddingConfig = {
     // Mempelai Wanita (The Bride)
     bride: {
         name: "Lia",
-        fullName: "Lia",
-        father: "Bapak Drs. H. Bambang Wijaya",
-        mother: "Ibu Hj. Siti Nurhaliza",
+        fullName: "Siti Hayatunisa",
+        father: "Bapak Hamdi Kurniawan S. Pd. I",
+        mother: "Ibu Lidiyawati",
         instagram: "@lia",
         photo: "assets/images/photo/lia.jpeg"
     },
 
     // Cover Photo (Fullscreen)
-    coverPhoto: "assets/images/photo/mai_lia2.jpeg",
+    coverPhoto: "assets/images/photo/mai_lia4.jpeg",
 
     // Tanggal Pernikahan (ISO Format untuk Countdown Timer)
-    weddingDate: "2026-12-10T10:00:00",
+    weddingDate: "2026-12-27T09:00:00",
 
     // Jadwal Acara
     event: {
         akad: {
             title: "Akad Nikah",
-            date: "KAMIS, 10 DESEMBER 2026",
-            time: "08:00 WIB - 10:00 WIB",
-            venue: "Masjid Agung Baiturrahman",
-            address: "Jl. Soekarno Hatta No. 45, Kediri, Jawa Timur",
-            mapsUrl: "https://maps.google.com/?q=Masjid+Agung+Baiturrahman+Kediri"
+            date: "MINGGU, 27 DESEMBER 2026",
+            time: "09:00 WIB - Selesai",
+            venue: "Kediaman Mempelai Wanita",
+            address: "Jl. P. Jayakarta, Link Kenanga RT 03/RW 01, Kel. Ramanuju, Kec. Purwakarta, Kota Cilegon, Banten",
+            mapsUrl: "https://maps.google.com/?q=Jl.+P.+Jayakarta+Link+Kenanga+Ramanuju+Purwakarta+Cilegon+Banten"
         },
         reception: {
             title: "Resepsi Pernikahan",
-            date: "KAMIS, 10 DESEMBER 2026",
-            time: "11:00 WIB - 14:00 WIB",
-            venue: "Grand Ballroom Merdeka Hotel",
-            address: "Jl. Basuki Rahmat No. 12, Kediri, Jawa Timur",
-            mapsUrl: "https://maps.google.com/?q=Grand+Ballroom+Merdeka+Hotel+Kediri"
+            date: "MINGGU, 27 DESEMBER 2026",
+            time: "10:00 WIB - Selesai",
+            venue: "Kediaman Mempelai Wanita",
+            address: "Jl. P. Jayakarta, Link Kenanga RT 03/RW 01, Kel. Ramanuju, Kec. Purwakarta, Kota Cilegon, Banten",
+            mapsUrl: "https://maps.google.com/?q=Jl.+P.+Jayakarta+Link+Kenanga+Ramanuju+Purwakarta+Cilegon+Banten"
         }
     },
 
@@ -83,7 +83,7 @@ const weddingConfig = {
     },
 
     // Background Audio File (Fallback to Web Audio Synth if offline/blocked)
-    music: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-wedding-piano-113045.mp3",
+    music: "assets/audio/Cinta_Terakhir-Ari_Lasso.mp3",
 
     // Galeri Foto (Editorial Photo Grid & Lightbox)
     gallery: [
@@ -122,19 +122,9 @@ const weddingConfig = {
     // Kartu Rekening Digital (Wedding Gift)
     bankAccounts: [
         {
-            bank: "BCA",
-            number: "8120938471",
-            name: "MAI"
-        },
-        {
             bank: "DANA",
-            number: "081234567890",
-            name: "MAI"
-        },
-        {
-            bank: "MANDIRI",
-            number: "1440019283741",
-            name: "LIA"
+            number: "085695638390",
+            name: "SITI HAYATUNISA"
         }
     ],
 
@@ -184,11 +174,11 @@ function populateContent() {
     document.querySelectorAll('.bride-full-name').forEach(el => el.textContent = weddingConfig.bride.fullName);
 
     document.querySelectorAll('.groom-parents').forEach(el => {
-        el.innerHTML = `Putra dari<br><strong>${weddingConfig.groom.father}</strong><br>&amp; <strong>${weddingConfig.groom.mother}</strong>`;
+        el.innerHTML = `<strong>${weddingConfig.groom.father}</strong> &amp; <strong>${weddingConfig.groom.mother}</strong>`;
     });
 
     document.querySelectorAll('.bride-parents').forEach(el => {
-        el.innerHTML = `Putri dari<br><strong>${weddingConfig.bride.father}</strong><br>&amp; <strong>${weddingConfig.bride.mother}</strong>`;
+        el.innerHTML = `<strong>${weddingConfig.bride.father}</strong> &amp; <strong>${weddingConfig.bride.mother}</strong>`;
     });
 
     // 3. Images
@@ -240,7 +230,7 @@ function populateContent() {
     if (galleryGrid) {
         galleryGrid.innerHTML = weddingConfig.gallery.map((photo, index) => `
             <div class="gallery-item ${photo.type} reveal reveal-scale delay-${(index % 4) + 1}" data-index="${index}">
-                <img class="gallery-img" src="${photo.url}" alt="${photo.caption}" loading="lazy" />
+                <img class="gallery-img" src="${photo.url}" alt="${photo.caption}" loading="lazy" decoding="async" />
                 <div class="gallery-overlay-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <circle cx="11" cy="11" r="8"/>
@@ -474,12 +464,12 @@ function initCover() {
 }
 
 /* ==========================================================================
-   7. SCROLL REVEAL (INTERSECTION OBSERVER)
+   7. SCROLL REVEAL (INTERSECTION OBSERVER - SMOOTH & LIGHTWEIGHT)
    ========================================================================== */
 let revealObserver = null;
 
 function initScrollReveal() {
-    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+    const revealElements = document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale');
 
     if ('IntersectionObserver' in window) {
         revealObserver = new IntersectionObserver((entries, observer) => {
@@ -491,8 +481,8 @@ function initScrollReveal() {
             });
         }, {
             root: null,
-            rootMargin: '0px 0px -40px 0px',
-            threshold: 0.12
+            rootMargin: '0px 0px -25px 0px',
+            threshold: 0.04
         });
 
         revealElements.forEach(el => revealObserver.observe(el));
@@ -503,11 +493,14 @@ function initScrollReveal() {
 }
 
 function triggerInitialScrollCheck() {
-    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+    const revealElements = document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale');
     revealElements.forEach(el => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight) {
             el.classList.add('active');
+            if (revealObserver) {
+                revealObserver.unobserve(el);
+            }
         }
     });
 }
