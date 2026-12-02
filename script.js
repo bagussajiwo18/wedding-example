@@ -481,8 +481,8 @@ function initScrollReveal() {
             });
         }, {
             root: null,
-            rootMargin: '0px 0px -25px 0px',
-            threshold: 0.04
+            rootMargin: '0px 0px 40px 0px',
+            threshold: 0.01
         });
 
         revealElements.forEach(el => revealObserver.observe(el));
