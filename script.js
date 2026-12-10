@@ -22,11 +22,11 @@ const weddingConfig = {
 
     // Mempelai Wanita (The Bride)
     bride: {
-        name: "Lia",
+        name: "Nisa",
         fullName: "Siti Hayatunisa",
         father: "Bapak Hamdi Kurniawan S. Pd. I",
         mother: "Ibu Lidiyawati",
-        instagram: "@lia",
+        instagram: "@nisa",
         photo: "assets/images/photo/lia.jpeg"
     },
 
@@ -44,7 +44,7 @@ const weddingConfig = {
             time: "09:00 WIB - Selesai",
             venue: "Kediaman Mempelai Wanita",
             address: "Jl. P. Jayakarta, Link Kenanga RT 03/RW 01, Kel. Ramanuju, Kec. Purwakarta, Kota Cilegon, Banten",
-            mapsUrl: "https://maps.google.com/?q=Jl.+P.+Jayakarta+Link+Kenanga+Ramanuju+Purwakarta+Cilegon+Banten"
+            mapsUrl: "https://maps.app.goo.gl/Lp5jGJ55HxTVrPZs5"
         },
         reception: {
             title: "Resepsi Pernikahan",
@@ -52,7 +52,7 @@ const weddingConfig = {
             time: "10:00 WIB - Selesai",
             venue: "Kediaman Mempelai Wanita",
             address: "Jl. P. Jayakarta, Link Kenanga RT 03/RW 01, Kel. Ramanuju, Kec. Purwakarta, Kota Cilegon, Banten",
-            mapsUrl: "https://maps.google.com/?q=Jl.+P.+Jayakarta+Link+Kenanga+Ramanuju+Purwakarta+Cilegon+Banten"
+            mapsUrl: "https://maps.app.goo.gl/Lp5jGJ55HxTVrPZs5"
         }
     },
 
@@ -130,7 +130,7 @@ const weddingConfig = {
 
     // Kado Fisik
     physicalGift: {
-        receiver: "Mai & Lia",
+        receiver: "Mai & Nisa",
         phone: "0812-3456-7890",
         address: "Jl. Melati No. 18, RT 03 / RW 02, Kec. Wates, Kab. Kediri, Jawa Timur (Kode Pos 64174)"
     },
