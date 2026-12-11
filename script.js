@@ -145,9 +145,18 @@ const weddingConfig = {
 function getGuestName() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
-        const guest = urlParams.get('to') || urlParams.get('guest') || urlParams.get('u');
-        if (guest && guest.trim() !== '') {
-            return decodeURIComponent(guest.trim());
+        const rawGuest = urlParams.get('to') || urlParams.get('guest') || urlParams.get('u');
+        if (rawGuest && rawGuest.trim() !== '') {
+            let decoded = rawGuest;
+            try {
+                decoded = decodeURIComponent(rawGuest);
+            } catch (_) {
+                // Keep rawGuest if already decoded or contains literal '%'
+            }
+            const formatted = decoded.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+            if (formatted !== '') {
+                return formatted;
+            }
         }
     } catch (e) {
         console.error("Error reading URL parameter:", e);
